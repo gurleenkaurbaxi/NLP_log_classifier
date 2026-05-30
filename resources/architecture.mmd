@@ -1,0 +1,68 @@
+flowchart TB
+    subgraph USER["User"]
+        BROWSER[Browser]
+    end
+
+    subgraph FRONTEND["Streamlit Frontend"]
+        LOGIN["app.py - Login / Register"]
+        P1["Upload and Classify"]
+        P2["Summary"]
+        P3["Pipeline"]
+        P4["Charts"]
+        P5["Filter and Export"]
+        P6["Dev Insights"]
+    end
+
+    subgraph APISERVER["FastAPI Backend - server.py"]
+        ENDPOINT["POST /classify/ - Accepts CSV, Returns CSV"]
+    end
+
+    subgraph PIPELINE["Classification Pipeline - classify.py"]
+        PREPROCESS["Preprocessor\nprocessor_preprocess.py\nStrip timestamps, levels, PIDs, hosts"]
+        REGEX["Regex Classifier\nprocessor_regex.py\n8 pattern groups, 9 labels"]
+        ROUTE{"Source in\nLLM_SOURCES?"}
+        BERT["BERT Classifier\nprocessor_bert.py\nSentenceTransformer + LogReg"]
+        LLM["LLM Classifier\nprocessor_llm.py\nGoogle Gemini Flash"]
+    end
+
+    subgraph MODELS["Models"]
+        MINILM["all-MiniLM-L6-v2\nSentence Transformer"]
+        JOBLIB["log_classifier.joblib\nLogistic Regression"]
+    end
+
+    subgraph STORAGE["Storage"]
+        USERS["users.json\ncredentials"]
+        CSV_IN["Input CSV\nsource and log_message"]
+        CSV_OUT["Output CSV\nwith target_label"]
+    end
+
+    subgraph EXTERNAL["External API"]
+        GEMINI["Google Gemini Flash\ngenerativelanguage.googleapis.com"]
+    end
+
+    BROWSER --> LOGIN
+    LOGIN <--> USERS
+    LOGIN --> P1
+    P1 <--> SESSION[("Session State\nresult_df")]
+    P2 <--> SESSION
+    P3 <--> SESSION
+    P4 <--> SESSION
+    P5 <--> SESSION
+    P6 <--> SESSION
+
+    P1 --> ENDPOINT
+    ENDPOINT --> CSV_IN
+    CSV_IN --> PREPROCESS
+    PREPROCESS --> REGEX
+    REGEX -->|"No match"| ROUTE
+    ROUTE -->|"Yes - LegacyCRM\nOracle-Siebel\nPeopleSoft-ERP"| LLM
+    ROUTE -->|"No"| BERT
+    BERT --> MINILM
+    BERT --> JOBLIB
+    LLM --> GEMINI
+
+    REGEX -->|"Matched"| LABEL["Label\n9 categories"]
+    BERT -->|"Matched"| LABEL
+    BERT -->|"confidence below 0.35"| UNCLASS["Unclassified"]
+    LLM -->|"Response"| LABEL
+    LABEL --> CSV_OUT

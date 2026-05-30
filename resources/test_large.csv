@@ -1,0 +1,50 @@
+source,log_message
+ModernCRM,IP 192.168.133.114 blocked due to potential attack
+BillingSystem,User 12345 logged in.
+AnalyticsEngine,File data_6957.csv uploaded successfully by user User265.
+AnalyticsEngine,Backup completed successfully.
+ModernHR,GET /v2/54fadb412c4e40cdbaed9335e4c35a9e/servers/detail HTTP/1.1 RCODE  200 len: 1583 time: 0.1878400
+ModernHR,Admin access escalation detected for user 9429
+LegacyCRM,Case escalation for ticket ID 7324 failed because the assigned support agent is no longer active.
+LegacyCRM,Invoice generation process aborted for order ID 8910 due to invalid tax calculation module.
+LegacyCRM,The 'BulkEmailSender' feature is no longer supported. Use 'EmailCampaignManager' for improved functionality.
+LegacyCRM,The 'ReportGenerator' module will be retired in version 4.0. Please migrate to the 'AdvancedAnalyticsSuite' by Dec 2025
+ModernCRM,Multiple failed login attempts detected for user 4821
+BillingSystem,User 98234 logged out.
+AnalyticsEngine,Disk cleanup completed successfully.
+ModernHR,GET /v2/api/users/detail HTTP/1.1 RCODE  404 len: 340 time: 0.0521000
+BillingSystem,Account with ID 3341 created by Admin.
+ModernCRM,Unauthorized access attempt to admin panel from IP 10.0.0.55
+AnalyticsEngine,File report_Q3_2025.xlsx uploaded successfully by user User102.
+ModernHR,POST /v2/api/employees HTTP/1.1 RCODE  201 len: 512 time: 0.2341000
+LegacyCRM,Workflow automation for order processing failed due to a timeout in the payment gateway.
+LegacyCRM,The 'LegacyReportBuilder' API endpoint is deprecated. Use 'AnalyticsAPI v2' going forward.
+BillingSystem,System updated to version 4.2.1
+ModernCRM,Server A790 was restarted unexpectedly during the process of data transfer
+AnalyticsEngine,Backup started at 2025-12-01 02:00:00
+ModernHR,Admin access escalation detected for user 7812
+BillingSystem,User User4521 logged in.
+LegacyCRM,Payment reconciliation job failed for batch ID 2291 due to missing transaction records.
+ModernCRM,IP 172.16.0.88 flagged for repeated port scanning activity
+AnalyticsEngine,File logs_november.zip uploaded successfully by user User889.
+BillingSystem,Account with ID 7823 created by SuperAdmin.
+ModernHR,DELETE /v2/api/employees/332 HTTP/1.1 RCODE  200 len: 0 time: 0.0980000
+LegacyCRM,The 'CustomerFeedbackPortal' module will be sunset in Q1 2026. Migrate to 'FeedbackHub' immediately.
+ModernCRM,Brute force attack detected on SSH port 22 from IP 203.0.113.42
+AnalyticsEngine,Backup ended at 2025-12-01 03:15:00
+BillingSystem,User 56123 logged out.
+ModernHR,GET /v2/api/payroll/summary HTTP/1.1 RCODE  500 len: 89 time: 0.9910000
+LegacyCRM,Scheduled email dispatch for campaign ID 4410 failed because the SMTP server credentials are expired.
+ModernCRM,System reboot initiated by user AdminOps.
+AnalyticsEngine,File transactions_dec.csv uploaded successfully by user User331.
+BillingSystem,Account with ID 9901 created by Admin.
+LegacyCRM,The 'BulkSMSSender' feature is being phased out. Please transition to 'NotificationService v3'.
+ModernHR,PUT /v2/api/employees/110 HTTP/1.1 RCODE  200 len: 256 time: 0.1120000
+ModernCRM,IP 192.168.200.5 blocked after exceeding rate limit threshold
+BillingSystem,System reboot initiated by user SystemScheduler.
+AnalyticsEngine,Disk cleanup completed successfully.
+ModernHR,GET /v2/api/attendance HTTP/1.1 RCODE  200 len: 4421 time: 0.3340000
+LegacyCRM,Data export job for client ID 5512 failed due to insufficient permissions on the export directory.
+ModernCRM,Suspicious login from unrecognized device for user 6623
+BillingSystem,User User7723 logged in.
+AnalyticsEngine,File annual_report_2025.pdf uploaded successfully by user User010.
